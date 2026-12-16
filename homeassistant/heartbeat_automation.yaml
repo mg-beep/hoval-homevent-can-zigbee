@@ -1,0 +1,18 @@
+# Home Assistant automation: heartbeat to the Hoval gateway every 30 min (and at HA start).
+# Replace <FRIENDLY_NAME> with the device's friendly name in Zigbee2MQTT (and the base topic if you changed it from "zigbee2mqtt").
+# The value changes every 30 min (0..99) because the firmware counts a heartbeat when the attribute is written.
+# Gateway behaviour: 3 h without heartbeat -> if a BG02 is connected the gateway falls back to BG02 control (repeater) and returns
+# to ESP control when heartbeats come back; without BG02 it keeps controlling with the last targets.
+alias: Hoval gateway heartbeat
+mode: single
+trigger:
+  - platform: time_pattern
+    minutes: "/30"
+  - platform: homeassistant
+    event: start
+action:
+  - service: mqtt.publish
+    data:
+      topic: zigbee2mqtt/<FRIENDLY_NAME>/set
+      payload: >-
+        {"setpoint_heartbeat": {{ ((now().timestamp() / 1800) | int) % 100 }}}

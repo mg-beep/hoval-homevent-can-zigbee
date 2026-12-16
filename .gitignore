@@ -1,0 +1,13 @@
+build/
+*.bin
+*.elf
+*.log
+log_*.txt
+secrets.yaml
+.env
+.DS_Store
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
